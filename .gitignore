@@ -1,0 +1,7 @@
+# артефакты сборки live-build
+/cache/
+/chroot/
+/binary/
+/*.iso
+/*.img
+/build.log

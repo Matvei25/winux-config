@@ -1,0 +1,23 @@
+# WinuX: ядро + X + Wine, без DE
+linux-image-amd64
+live-boot
+live-config
+live-config-systemd
+user-setup
+sudo
+systemd-sysv
+
+# X
+xserver-xorg-core
+xserver-xorg-video-vesa
+xserver-xorg-video-fbdev
+xserver-xorg-input-libinput
+xinit
+xauth
+x11-xserver-utils
+x11-utils
+
+# Wine
+wine64
+fonts-dejavu-core
+fonts-liberation

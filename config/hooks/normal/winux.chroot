@@ -1,0 +1,44 @@
+#!/bin/sh
+# WinuX hook: подменяем DE на wine explorer (virtual desktop "shell")
+set -e
+
+# ---- 1. Рабочий стол = explorer.exe из Wine, запускаемый X'ом ----
+# В Debian пакет wine64 кладёт бинарник в /usr/lib/wine/wine64 (НЕ в PATH и НЕ /usr/bin/wine).
+# Симлинк ОБЯЗАТЕЛЬНО с именем wine64: под именем "wine" бинарь ищет 32-битный wine loader
+# и падает "wine: could not exec the wine loader".
+ln -sf /usr/lib/wine/wine64 /usr/local/bin/wine64
+
+cat > /etc/skel/.xinitrc <<'EOF'
+#!/bin/sh
+export WINEDLLOVERRIDES="mscoree,mshtml="
+export WINEDEBUG=-all
+# виртуальный десктоп wine "shell" = панель задач + Start + рабочий стол
+exec wine64 explorer /desktop=shell,${WINE_RES:-1024x768} explorer.exe
+EOF
+chmod 755 /etc/skel/.xinitrc
+
+# ---- 2. Автологин в tty1 -> startx ----
+cat > /etc/skel/.bash_profile <<'EOF'
+if [ -z "$DISPLAY" ] && [ "$(tty)" = "/dev/tty1" ]; then
+    exec startx
+fi
+EOF
+
+mkdir -p /etc/systemd/system/getty@tty1.service.d
+cat > /etc/systemd/system/getty@tty1.service.d/autologin.conf <<'EOF'
+[Service]
+ExecStart=
+ExecStart=-/sbin/agetty --autologin wine --noclear %I $TERM
+Type=simple
+EOF
+
+# ---- 3. MOTD ----
+cat > /etc/motd <<'EOF'
+
+  WinuX - это X + Wine, без DE.
+  Рабочий стол - explorer.exe из Wine (virtual desktop "shell").
+
+  Отладка: Ctrl+Alt+F2 (tty2) - там shell от wine (или логин wine / live).
+  Там: DISPLAY=:0 wine64 <программа.exe>, xrandr, ~/.local/share/xorg/Xorg.0.log
+
+EOF

@@ -1,0 +1,25 @@
+# config/bootstrap - WinuX (Debian trixie, main only)
+
+LB_ARCHITECTURE="amd64"
+
+LB_DISTRIBUTION="trixie"
+LB_PARENT_DISTRIBUTION="trixie"
+LB_DISTRIBUTION_CHROOT="trixie"
+LB_PARENT_DISTRIBUTION_CHROOT="trixie"
+LB_DISTRIBUTION_BINARY="trixie"
+LB_PARENT_DISTRIBUTION_BINARY="trixie"
+
+LB_ARCHIVE_AREAS="main"
+LB_PARENT_ARCHIVE_AREAS="main"
+
+LB_PARENT_MIRROR_BOOTSTRAP="http://mirror.yandex.ru/debian/"
+LB_PARENT_MIRROR_CHROOT="http://mirror.yandex.ru/debian/"
+LB_PARENT_MIRROR_CHROOT_SECURITY="http://mirror.yandex.ru/debian-security/"
+LB_PARENT_MIRROR_BINARY="http://mirror.yandex.ru/debian/"
+LB_PARENT_MIRROR_BINARY_SECURITY="http://mirror.yandex.ru/debian-security/"
+
+LB_MIRROR_BOOTSTRAP="http://mirror.yandex.ru/debian/"
+LB_MIRROR_CHROOT="http://mirror.yandex.ru/debian/"
+LB_MIRROR_CHROOT_SECURITY="http://mirror.yandex.ru/debian-security/"
+LB_MIRROR_BINARY="http://mirror.yandex.ru/debian/"
+LB_MIRROR_BINARY_SECURITY="http://mirror.yandex.ru/debian-security/"
